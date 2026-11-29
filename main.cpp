@@ -1,18 +1,66 @@
 #include <iostream>
+#include <iomanip>
+using namespace std;
+const int rows=10;
+const int cols=10;
+struct Battleship {
+    char board1[rows][cols];
+    char board2[rows][cols];
 
-// TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 
-int main() {
-    // TIP Press <shortcut actionId="RenameElement"/> when your caret is at the <b>lang</b> variable name to see how CLion can help you rename it.
+};
+void newGame(Battleship *ship) {
 
-    const auto lang = "C++";
-    std::cout << "Hello and welcome to " << lang << "!\n";
+    for (int i=0;i<rows;i++) {
 
-    for (int i = 1; i <= 5; i++) {
-        // TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        std::cout << "i = " << i << std::endl;
+        for (int j=0;j<cols;j++) {
+
+            (*ship).board1[i][j]='_';
+        }
     }
 
-    return 0;
-    // TIP See CLion help at <a href="https://www.jetbrains.com/help/clion/">jetbrains.com/help/clion/</a>. Also, you can try interactive lessons for CLion by selecting 'Help | Learn IDE Features' from the main menu.
+
 }
+void printBoard(const Battleship *ship) {
+    cout<<"  ";
+    for (int i=0;i<cols;i++) {
+
+        cout<<setw(3)<<i;
+    }
+    cout<<endl;
+
+
+        for (int i=0;i<rows;i++) {
+
+            cout<<setw(3)<<i;
+            for (int j=0;j<cols;j++) {
+
+                cout<<setw(3)<<(*ship).board1[i][j];
+            }
+            cout<<endl;
+        }
+    }
+
+
+
+
+    int main() {
+        Battleship ship;
+        newGame(&ship);
+
+
+    int choice = -1;
+
+        while (choice != 0) {
+
+            cout << "Enter a choice (0 to exit): ";
+            cin >> choice;
+            switch (choice) {
+                case 1:
+
+                    printBoard(&ship);
+
+
+            }
+        }
+    }
