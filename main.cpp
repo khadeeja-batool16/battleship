@@ -545,3 +545,4 @@ void addShips2(Battleship2 *ships) {
                 }
             }
         }
+
