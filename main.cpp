@@ -17,10 +17,12 @@ void showMenu() {
     cout<<"-----------------------------------"<<endl;
     cout<<"         BATTLESHIP GAME"<<endl;
     cout<<"-----------------------------------"<<endl;
-    cout<< "1. New game(display player 1 board"<<endl;
+    cout<< "1. New game(display player 1 board)"<<endl;
     cout<<" 2. place ships on board of player1 "<<endl;
     cout<<" 3. display player 2 board"<<endl;
     cout<<" 4. place ships on board of player2 "<<endl;
+    cout<<" 5. player 1 is attacking on player 2"<<endl;
+    cout<<" 6. player 2 is attacking on player 1"<<endl;
 }
 void newGame(Battleship1 *ship) {
 
@@ -505,7 +507,8 @@ void addShips2(Battleship2 *ships) {
         }
     }
 }
-void attackship1(char board[10][10]) {
+void attackShip1(Battleship2 *ships) {
+    cout<<"-----player 1 is going to attack on player 2-----"<<endl;
     int row,col;
     cout<<"Enter row coordinates(0-9):"<<endl;
     cin>>row;
@@ -514,18 +517,43 @@ void attackship1(char board[10][10]) {
     if (row<0 || row>=10 || col<0 || col>=10) {
         cout << "Invalid Position" << endl;
     }
-    if (board[row][col]=='S') {
+    if ((*ships).board2[row][col]=='P' || (*ships).board2[row][col]=='Q' || (*ships).board2[row][col]=='R' || (*ships).board2[row][col]=='S') {
         cout<<"HIT!"<<endl;
-        board[row][col]='X';
+        (*ships).board2[row][col]='X';
     }
-    else if (board[row][col]=='_') {
+    else if ((*ships).board2[row][col]=='_') {
         cout<<"MISS"<<endl;
-        board[row][col]='O';
+      (*ships).board2[row][col]='O';
     }
     else {
         cout<<"Already Hit!"<<endl;
     }
-    printBoard1(board);
+    printBoard2(ships);
+}
+
+
+void attackShip2(Battleship1 *ship) {
+    cout<<"-----player 2 is going to attack on player 1-----"<<endl;
+    int row,col;
+    cout<<"Enter row coordinates(0-9):"<<endl;
+    cin>>row;
+    cout<<"Enter column coordinates(0-9):"<<endl;
+    cin>>col;
+    if (row<0 || row>=10 || col<0 || col>=10) {
+        cout << "Invalid Position" << endl;
+    }
+    if ((*ship).board1[row][col]=='P' || (*ship).board1[row][col]=='Q' || (*ship).board1[row][col]=='R' || (*ship).board1[row][col]=='S') {
+        cout<<"HIT!"<<endl;
+        (*ship).board1[row][col]='X';
+    }
+    else if ((*ship).board1[row][col]=='_') {
+        cout<<"MISS"<<endl;
+        (*ship).board1[row][col]='O';
+    }
+    else {
+        cout<<"Already Hit!"<<endl;
+    }
+    printBoard1(ship);
 }
 
 
@@ -560,7 +588,9 @@ void attackship1(char board[10][10]) {
                     addShips2(&ships);
                     break;
                 case 5:
-                    attackship1(&ships);
+                    attackShip1(&ships);
+                case 6:
+                    attackShip2(&ship);
 
                 case 0:
                     break;
