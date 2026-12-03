@@ -505,44 +505,68 @@ void addShips2(Battleship2 *ships) {
         }
     }
 }
-
+void attackship1(char board[10][10]) {
+    int row,col;
+    cout<<"Enter row coordinates(0-9):"<<endl;
+    cin>>row;
+    cout<<"Enter column coordinates(0-9):"<<endl;
+    cin>>col;
+    if (row<0 || row>=10 || col<0 || col>=10) {
+        cout << "Invalid Position" << endl;
+    }
+    if (board[row][col]=='S') {
+        cout<<"HIT!"<<endl;
+        board[row][col]='X';
+    }
+    else if (board[row][col]=='_') {
+        cout<<"MISS"<<endl;
+        board[row][col]='O';
+    }
+    else {
+        cout<<"Already Hit!"<<endl;
+    }
+    printBoard1(board);
+}
 
 
 
 
     int main(){
-            Battleship1 ship;
-    Battleship2 ships;
-            newGame(&ship);
+        Battleship1 ship;
+        Battleship2 ships;
+        newGame(&ship);
 
 
-            int choice=-1;
+        int choice=-1;
 
-            while (choice != 0) {
-                showMenu();
+        while (choice != 0) {
+            showMenu();
 
-                cout << "Enter a choice (0 to exit the game): ";
-                cin >> choice;
-                switch (choice) {
-                    case 1:
+            cout << "Enter a choice (0 to exit the game): ";
+            cin >> choice;
+            switch (choice) {
+                case 1:
 
-                        printBoard1(&ship);
-                        break;
-                    case 2:
-                        addShips1(&ship);
-                        break;
-                    case 3:
-                        newGame2(&ships);
-                        printBoard2(&ships);
-                        break;
-                    case 4:
-                        addShips2(&ships);
-                        break;
+                    printBoard1(&ship);
+                    break;
+                case 2:
+                    addShips1(&ship);
+                    break;
+                case 3:
+                    newGame2(&ships);
+                    printBoard2(&ships);
+                    break;
+                case 4:
+                    addShips2(&ships);
+                    break;
+                case 5:
+                    attackship1(&ships);
 
-                    case 0:
-                        break;
+                case 0:
+                    break;
 
-                }
             }
         }
+    }
+
 
