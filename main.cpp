@@ -529,7 +529,25 @@ void attackShip1(Battleship2 *ships) {
         cout<<"Already Hit!"<<endl;
     }
     printBoard2(ships);
+    bool win;
+    for (int i=0;i<rows;i++) {
+        for (int j=0;j<cols;j++) {
+            if ((*ships).board2[i][j]!='P' && (*ships).board2[i][j]!='Q' && (*ships).board2[i][j]!='R' && (*ships).board2[i][j]!='S') {
+                win=true;
+            }
+            else
+                win=false;
+        }
+    }
+        if (win==true) {
+            cout<<"PLAYER 1 WINS THE GAME"<<endl;
+        }
+    else
+        cout<<"SHIPS ARE STILL LEFT ON PLAYER 2'S BOARD"<<endl;
+
+
 }
+
 
 
 void attackShip2(Battleship1 *ship) {
@@ -554,10 +572,22 @@ void attackShip2(Battleship1 *ship) {
         cout<<"Already Hit!"<<endl;
     }
     printBoard1(ship);
+    bool win;
+    for (int i=0;i<rows;i++) {
+        for (int j=0;j<cols;j++) {
+            if ((*ship).board1[i][j]!='P' && (*ship).board1[i][j]!='Q' && (*ship).board1[i][j]!='R' && (*ship).board1[i][j]!='S') {
+                win=true;
+            }
+            else
+                win=false;
+        }
+    }
+    if (win==true) {
+        cout<<"PLAYER 2 WINS THE GAME"<<endl;
+    }
+    else
+        cout<<"SHIPS ARE STILL LEFT ON PLAYER 1'S BOARD"<<endl;
 }
-
-
-
 
     int main(){
         Battleship1 ship;
@@ -589,6 +619,7 @@ void attackShip2(Battleship1 *ship) {
                     break;
                 case 5:
                     attackShip1(&ships);
+
                 case 6:
                     attackShip2(&ship);
 
