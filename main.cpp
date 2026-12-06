@@ -17,7 +17,7 @@ void showMenu() {
     cout<<"-----------------------------------"<<endl;
     cout<<"         BATTLESHIP GAME"<<endl;
     cout<<"-----------------------------------"<<endl;
-    cout<< "1. DISPLAY PLAYER 1's BOARD "<<endl;
+    cout<<" 1. DISPLAY PLAYER 1's BOARD "<<endl;
     cout<<" 2. PLACE SHIPS ON PLAYER 1's BOARD "<<endl;
     cout<<" 3. DISPLAY COMPUTER's BOARD"<<endl;
     cout<<" 4. PLACE SHIPS ON COMPUTER's BOARD "<<endl;
@@ -265,7 +265,7 @@ void addShips1(Battleship1 *ship) {
                             (*ship).board1[q][r+2] == '_' &&
                             (*ship).board1[q][r+3] == '_') {
 
-                            for (int i = 0; i < 3; i++) {
+                            for (int i = 0; i < 4; i++) {
                                 (*ship).board1[q][r+i] = 'S';
                             }
                             count++;
@@ -478,7 +478,7 @@ void addShips2(Battleship2 *ships) {
                             (*ships).board2[q][r+2] == '_' &&
                             (*ships).board2[q][r+3] == '_') {
 
-                            for (int i = 0; i < 3; i++) {
+                            for (int i = 0; i < 4; i++) {
                                 (*ships).board2[q][r+i] = 'S';
                             }
                             count++;
@@ -523,7 +523,7 @@ void addShips2(Battleship2 *ships) {
     }
 }
 void attackShip1(Battleship2 *ships) {
-    cout<<"-----player 1 is going to attack on player 2-----"<<endl;
+    cout<<"-----player 1 is going to attack on computer-----"<<endl;
     int row,col;
     cout<<"Enter row coordinates(0-9):"<<endl;
     cin>>row;
@@ -538,7 +538,7 @@ void attackShip1(Battleship2 *ships) {
     }
     else if ((*ships).board2[row][col]=='_') {
         cout<<"MISS"<<endl;
-      (*ships).board2[row][col]='O';
+        (*ships).board2[row][col]='O';
     }
     else {
         cout<<"Already Hit!"<<endl;
@@ -554,24 +554,21 @@ void attackShip1(Battleship2 *ships) {
                 win=false;
         }
     }
-        if (win==true) {
-            cout<<"PLAYER 1 WINS THE GAME"<<endl;
-        }
+    if (win==true) {
+        cout<<"PLAYER 1 WINS THE GAME"<<endl;
+    }
     else
-        cout<<"SHIPS ARE STILL LEFT ON PLAYER 2'S BOARD"<<endl;
+        cout<<"SHIPS ARE STILL LEFT ON COMPUTER'S BOARD"<<endl;
 
 
 }
-
-
-
 void attackShip2(Battleship1 *ship) {
-    cout<<"-----player 2 is going to attack on player 1-----"<<endl;
+    cout<<"-----computer is going to attack on player 1-----"<<endl;
     int row,col;
     cout<<"Enter row coordinates(0-9):"<<endl;
-    cin>>row;
+    row=rand()%10;
     cout<<"Enter column coordinates(0-9):"<<endl;
-    cin>>col;
+    col=rand()%10;
     if (row<0 || row>=10 || col<0 || col>=10) {
         cout << "Invalid Position" << endl;
     }
@@ -598,12 +595,11 @@ void attackShip2(Battleship1 *ship) {
         }
     }
     if (win==true) {
-        cout<<"PLAYER 2 WINS THE GAME"<<endl;
+        cout<<"COMPUTER WINS THE GAME"<<endl;
     }
     else
         cout<<"SHIPS ARE STILL LEFT ON PLAYER 1'S BOARD"<<endl;
 }
-
     int main(){
         Battleship1 ship;
         Battleship2 ships;
