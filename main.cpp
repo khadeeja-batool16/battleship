@@ -1,32 +1,31 @@
 #include <iostream>
 #include <iomanip>
+#include<ctime>
+#include<cstdlib>
 using namespace std;
 const int rows=10;
 const int cols=10;
 struct Battleship1 {
     char board1[rows][cols];
 
-
-
-
 };
 struct Battleship2 {
     char board2[rows][cols];
+
 };
 void showMenu() {
     cout<<"-----------------------------------"<<endl;
     cout<<"         BATTLESHIP GAME"<<endl;
     cout<<"-----------------------------------"<<endl;
-    cout<< "1. New game(display player 1 board)"<<endl;
-    cout<<" 2. place ships on board of player1 "<<endl;
-    cout<<" 3. display player 2 board"<<endl;
-    cout<<" 4. place ships on board of player2 "<<endl;
-    cout<<" 5. player 1 is attacking on player 2"<<endl;
-    cout<<" 6. player 2 is attacking on player 1"<<endl;
+    cout<< "1. DISPLAY PLAYER 1's BOARD "<<endl;
+    cout<<" 2. PLACE SHIPS ON PLAYER 1's BOARD "<<endl;
+    cout<<" 3. DISPLAY COMPUTER's BOARD"<<endl;
+    cout<<" 4. PLACE SHIPS ON COMPUTER's BOARD "<<endl;
+    cout<<" 5. PLAYER 1 IS ATTACKING ON COMPUTER"<<endl;
+    cout<<" 6. COMPUTER IS ATTACKING ON PLAYER 1"<<endl;
 }
+
 void newGame(Battleship1 *ship) {
-
-
     for (int i=0;i<rows;i++) {
 
         for (int j=0;j<cols;j++) {
@@ -37,6 +36,7 @@ void newGame(Battleship1 *ship) {
 
 
 }
+
 void newGame2(Battleship2 *ships) {
 
 
@@ -72,14 +72,13 @@ void printBoard1(const Battleship1 *ship) {
         }
     }
 void printBoard2(const Battleship2 *ships) {
-    cout<<"-----PLAYER 2 BOARD DISPLAYED-----"<<endl;
+    cout<<"-----COMPUTER BOARD DISPLAYED-----"<<endl;
     cout<<"  ";
     for (int i=0;i<cols;i++) {
 
         cout<<setw(3)<<i;
     }
     cout<<endl;
-
 
     for (int i=0;i<rows;i++) {
 
@@ -111,8 +110,10 @@ void addShips1(Battleship1 *ship) {
         switch (choice) {
             case 1: {
                 int x,y;
-                cout<<"enter x(row) and y(col) coordinates:"<<endl;
-                cin>>x>>y;
+                cout<<"enter x(row) coordinate:"<<endl;
+                cin>>x;
+                cout<<"enter y(col) coordinate:"<<endl;
+                cin>>y;
                 if (x >= 0 && x < rows && y >= 0 && y < cols) {
 
                     if ((*ship).board1[x][y] == '_') {
@@ -134,8 +135,10 @@ void addShips1(Battleship1 *ship) {
             case 2: {
                 int m,n;
                 string position;
-                cout<<"enter m(starting row) and n(starting col) coordinates:"<<endl;
-                cin>>m>>n;
+                cout<<"enter m(starting row) coordinate:"<<endl;
+                cin>>m;
+                cout<<"enter n(starting col) coordinate:"<<endl;
+                cin>>n;
 
                 cout<<"horizontal or vertical direction?"<<endl;
                 cin>>position;
@@ -189,8 +192,10 @@ void addShips1(Battleship1 *ship) {
             case 3: {
                 int o,p;
                 string position;
-                cout<<"enter o(starting row) and p(starting col) coordinates:"<<endl;
-                cin>>o>>p;
+                cout<<"enter o(starting row) coordinate:"<<endl;
+                cin>>o;
+                cout<<"enter p(starting col) coordinate:"<<endl;
+                cin>>p;
 
                 cout<<"horizontal or vertical"<<endl;
                 cin>>position;
@@ -245,8 +250,10 @@ void addShips1(Battleship1 *ship) {
             case 4: {
                 int q,r;
                 string position;
-                cout<<"enter q(starting row) and r(starting col) coordinates:"<<endl;
-                cin>>q>>r;
+                cout<<"enter q(starting row) coordinate:"<<endl;
+                cin>>q;
+                cout<<"enter r(starting col) coordinate:"<<endl;
+                cin>>r;
 
                 cout<<"horizontal or vertical"<<endl;
                 cin>>position;
@@ -304,7 +311,7 @@ void addShips1(Battleship1 *ship) {
 }
 
 void addShips2(Battleship2 *ships) {
-    cout<<"-----PLAYER 2 IS ADDING SHIPS-----"<<endl;
+     cout<<"-----COMPUTER IS ADDING SHIPS-----"<<endl;
     cout<<"only 6 ships are allowed"<<endl;
     int choice=-1;
     int count=0;
@@ -313,12 +320,14 @@ void addShips2(Battleship2 *ships) {
         shipSize();
 
         cout << "select ship size: ";
-        cin >> choice;
+        choice= rand() % 4 +1;
         switch (choice) {
             case 1: {
                 int x,y;
-                cout<<"enter x(row) and y(col) coordinates:"<<endl;
-                cin>>x>>y;
+                cout<<"enter x(row) coordinate:"<<endl;
+                 x=rand()%10;
+                cout<<"enter y(col) coordinate:"<<endl;
+                y=rand()%10;
                 if (x >= 0 && x < rows && y >= 0 && y < cols) {
 
                     if ((*ships).board2[x][y] == '_') {
@@ -339,13 +348,15 @@ void addShips2(Battleship2 *ships) {
             }
             case 2: {
                 int m,n;
-                string position;
-                cout<<"enter m(starting row) and n(starting col) coordinates:"<<endl;
-                cin>>m>>n;
+               int position;
+                cout<<"enter m(starting row) coordinate:"<<endl;
+                m=rand()%10;
+                cout<<"enter n(starting col) coordinate:"<<endl;
+                n=rand()%10;
 
-                cout<<"horizontal or vertical direction?"<<endl;
-                cin>>position;
-                if (position=="horizontal" || position=="HORIZONTAL") {
+                cout<<"horizontal(0) or vertical(1) direction?"<<endl;
+                position=rand()%2;
+                if (position==0) {
                     if (m >= 0 && m < rows && n >= 0 && n < cols ) {
                         if ((*ships).board2[m][n] == '_' &&
                          (*ships).board2[m][n+1] == '_') {
@@ -366,11 +377,11 @@ void addShips2(Battleship2 *ships) {
                     }
                 }
 
-                if (position=="vertical" || position=="VERTICAL"){
+                if (position==1){
 
                     if (m >= 0 && m < rows && n >= 0 && n < cols ) {
                         if ( (*ships).board2[m][n] == '_' &&
-                            (*ships).board2[m][n+1] == '_') {
+                            (*ships).board2[m+1][n] == '_') {
                             for (int i = 0; i < 2; i++) {
                                 (*ships).board2[m+i][n] = 'Q';
                             }
@@ -393,13 +404,15 @@ void addShips2(Battleship2 *ships) {
 
             case 3: {
                 int o,p;
-                string position;
-                cout<<"enter o(starting row) and p(starting col) coordinates:"<<endl;
-                cin>>o>>p;
+                int position;
+                cout<<"enter o(starting row) coordinate:"<<endl;
+               o=rand()%10;
+                cout<<"enter p(starting col) coordinate:"<<endl;
+                p=rand()%10;
 
-                cout<<"horizontal or vertical"<<endl;
-                cin>>position;
-                if (position=="horizontal" || position=="HORIZONTAL") {
+                cout<<"horizontal(0) or vertical(1)?"<<endl;
+                position=rand()%2;
+                if (position==0) {
                     if (o >= 0 && o < rows && p >= 0 && p  < cols) {
 
                         if ((*ships).board2[o][p] == '_' &&
@@ -422,7 +435,7 @@ void addShips2(Battleship2 *ships) {
                 }
 
 
-                if (position=="vertical" || position=="VERTICAL"){
+                if (position==1){
 
                     if (o >= 0 && o  < rows && p >= 0 && p < cols) {
 
@@ -449,13 +462,15 @@ void addShips2(Battleship2 *ships) {
             }
             case 4: {
                 int q,r;
-                string position;
-                cout<<"enter q(starting row) and r(starting col) coordinates:"<<endl;
-                cin>>q>>r;
+                int position;
+                cout<<"enter q(starting row) coordinate:"<<endl;
+                q=rand()%10;
+                cout<<"enter r(starting col) coordinate:"<<endl;
+                r=rand()%10;
 
-                cout<<"horizontal or vertical"<<endl;
-                cin>>position;
-                if (position=="horizontal"|| position=="HORIZONTAL") {
+                cout<<"horizontal(0) or vertical(1)"<<endl;
+              position=rand()%2;
+                if (position==0) {
                     if (q >= 0 && q< rows && r >= 0 && r  < cols) {
 
                         if ((*ships).board2[q][r] == '_' &&
@@ -478,7 +493,7 @@ void addShips2(Battleship2 *ships) {
                     }
 
                 }
-                if (position=="vertical" || position=="VERTICAL"){
+                if (position==1){
                     if (q >= 0 && q < rows && r >= 0 && r < cols) {
 
                         if ((*ships).board2[q][r] == '_' &&
