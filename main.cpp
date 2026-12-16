@@ -23,9 +23,9 @@ void showMenu() {
     cout<<" 2. PLACE SHIPS ON PLAYER 1's BOARD "<<endl;
     cout<<" 3. DISPLAY COMPUTER's BOARD"<<endl;
     cout<<" 4. PLACE SHIPS ON COMPUTER's BOARD "<<endl;
-    cout<<" 5. PLAYER 1 IS ATTACKING ON COMPUTER"<<endl;
-    cout<<" 6. COMPUTER IS ATTACKING ON PLAYER 1"<<endl;
-    cout<<" 7. saving the game and then loading it in binary files"<<endl;
+    cout<<" 5. PLAYER 1 AND COMPUTER ATTACKS TURN BY TURN"<<endl;
+    cout<<" 6. SAVING THE GAME AND LOADING IT IN BINARY FILES"<<endl;
+    cout<<" 0.EXIT THE GAME"<<endl;
 }
 
 void newGame(Battleship1 *ship) {
@@ -525,7 +525,7 @@ void addShips2(Battleship2 *ships) {
         }
     }
 }
-void attackShip1(Battleship2 *ships) {
+bool attackShip1(Battleship2 *ships) {
     cout<<"-----player 1 is going to attack on computer-----"<<endl;
     int row,col;
     cout<<"Enter row coordinates(0-9):"<<endl;
@@ -559,13 +559,14 @@ void attackShip1(Battleship2 *ships) {
     }
     if (win==true) {
         cout<<"PLAYER 1 WINS THE GAME"<<endl;
+        return true;
     }
     else
         cout<<"SHIPS ARE STILL LEFT ON COMPUTER'S BOARD"<<endl;
-
+        return false;
 
 }
-void attackShip2(Battleship1 *ship) {
+bool attackShip2(Battleship1 *ship) {
     cout<<"-----computer is going to attack on player 1-----"<<endl;
     int row,col;
     cout<<"Enter row coordinates(0-9):"<<endl;
@@ -599,9 +600,13 @@ void attackShip2(Battleship1 *ship) {
     }
     if (win==true) {
         cout<<"COMPUTER WINS THE GAME"<<endl;
+        return true;
+
     }
     else
         cout<<"SHIPS ARE STILL LEFT ON PLAYER 1'S BOARD"<<endl;
+        return false;
+
 }
 void saveGame1(Battleship1 *ship) {
     ofstream file("battleship.dat",ios::binary);
@@ -627,11 +632,11 @@ void loadGame2(Battleship2 *ships) {
         Battleship1 ship;
         Battleship2 ships;
         newGame(&ship);
-
+     bool gameOver=false;
 
         int choice=-1;
 
-        while (choice != 0) {
+        while (choice != 0 && gameOver==false) {
             showMenu();
 
             cout << "Enter a choice (0 to exit the game): ";
@@ -652,11 +657,16 @@ void loadGame2(Battleship2 *ships) {
                     addShips2(&ships);
                     break;
                 case 5:
-                    attackShip1(&ships);
-
+                   if ( attackShip1(&ships)==true) {
+                       gameOver=true;
+                       break;
+                   }
+                    if (attackShip2(&ship)==true) {
+                        gameOver=true;
+                        break;
+                    }
+                    break;
                 case 6:
-                    attackShip2(&ship);
-                case 7:
                     saveGame1(&ship);
                     saveGame2(&ships);
                     loadGame1(&ship);
@@ -665,7 +675,9 @@ void loadGame2(Battleship2 *ships) {
                     break;
 
             }
+
         }
+    cout<<"BATTLESHIP ENDED!"<<endl;
     }
 
 
