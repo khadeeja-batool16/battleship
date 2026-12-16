@@ -88,7 +88,13 @@ void printBoard2(const Battleship2 *ships) {
         cout<<setw(3)<<i;
         for (int j=0;j<cols;j++) {
 
-            cout<<setw(3)<<(*ships).board2[i][j];
+            if ((*ships).board2[i][j]=='P' || (*ships).board2[i][j]=='Q' || (*ships).board2[i][j]=='R'  || (*ships).board2[i][j]=='S'){
+                cout<<setw(3)<<"_";
+            }
+            else {
+                cout<<setw(3)<<(*ships).board2[i][j];
+            }
+
         }
         cout<<endl;
     }
