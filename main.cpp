@@ -88,7 +88,7 @@ void printBoard2(const Battleship2 *ships) {
         cout<<setw(3)<<i;
         for (int j=0;j<cols;j++) {
 
-            if ((*ships).board2[i][j]=='P' || (*ships).board2[i][j]=='Q' || (*ships).board2[i][j]=='R'  || (*ships).board2[i][j]=='S'){
+            if ((*ships).board2[i][j]=='P' || (*ships).board2[i][j]=='Q' || (*ships).board2[i][j]=='R'  || (*ships).board2[i][j]=='S' || (*ships).board2[i][j]=='T'){
                 cout<<setw(3)<<"_";
             }
             else {
@@ -100,10 +100,11 @@ void printBoard2(const Battleship2 *ships) {
     }
 }
 void shipSize() {
-    cout<<" 1.extra small ship (P)"<<endl;
-    cout<<" 2.small ship (QQ)"<<endl;
-    cout<<" 3.medium ship (RRR)"<<endl;
-    cout<<" 4.large ship (SSSS)"<<endl;
+    cout<<" 1.(P)"<<endl;
+    cout<<" 2.(QQ)"<<endl;
+    cout<<" 3.(RRR)"<<endl;
+    cout<<" 4.(SSSS)"<<endl;
+    cout<<" 5.(TTTTT)"<<endl;
 }
 void addShips1(Battleship1 *ship) {
     cout<<"-----PLAYER 1 IS ADDING SHIPS-----"<<endl;
@@ -299,6 +300,67 @@ void addShips1(Battleship1 *ship) {
 
                             for (int i = 0; i < 4; i++) {
                                 (*ship).board1[q+i][r] = 'S';
+                            }
+                            count++;
+                            printBoard1(ship);
+                            }
+                        else {
+                            cout << "ship is already placed at this position" << endl;
+                        }
+                    }
+                    else {
+                        cout << "Invalid position!" << endl;
+                    }
+
+
+                    break;
+                }
+            }
+            case 5: {
+                int s,t;
+                string position;
+                cout<<"enter q(starting row) coordinate:"<<endl;
+                cin>>s;
+                cout<<"enter r(starting col) coordinate:"<<endl;
+                cin>>t;
+
+                cout<<"horizontal or vertical"<<endl;
+                cin>>position;
+                if (position=="horizontal"|| position=="HORIZONTAL") {
+                    if (s >= 0 && s< rows && t >= 0 && t+4 < cols) {
+
+                        if ((*ship).board1[s][t] == '_' &&
+                            (*ship).board1[s][t+1] == '_' &&
+                            (*ship).board1[s][t+2] == '_' &&
+                            (*ship).board1[s][t+3] == '_' &&
+                            (*ship).board1[s][t+4] == '_') {
+
+                            for (int i = 0; i < 5; i++) {
+                                (*ship).board1[s][t+i] = 'T';
+                            }
+                            count++;
+                            printBoard1(ship);
+                            }
+                        else {
+                            cout << "ship is already at this position" << endl;
+                        }
+                    }
+                    else {
+                        cout << "Invalid position!" << endl;
+                    }
+
+                }
+                if (position=="vertical" || position=="VERTICAL"){
+                    if (s >= 0 && t+4 < rows && s >= 0 && t < cols) {
+
+                        if ((*ship).board1[s][t] == '_' &&
+                            (*ship).board1[s+1][t] == '_' &&
+                            (*ship).board1[s+2][t] == '_' &&
+                            (*ship).board1[s+3][t] == '_' &&
+                            (*ship).board1[s+4][t] == '_') {
+
+                            for (int i = 0; i < 5; i++) {
+                                (*ship).board1[s+i][t] = 'T';
                             }
                             count++;
                             printBoard1(ship);
@@ -525,8 +587,71 @@ void addShips2(Battleship2 *ships) {
                     }
 
 
-                    break;
+
                 }
+                break;
+            }
+            case 5: {
+                 int s,t;
+                int position;
+                cout<<"enter s(starting row) coordinate:"<<endl;
+                s=rand()%10;
+                cout<<"enter t(starting col) coordinate:"<<endl;
+                t=rand()%10;
+
+                cout<<"horizontal(0) or vertical(1)"<<endl;
+              position=rand()%2;
+                if (position==0) {
+                    if (s >= 0 && s< rows && t >= 0 && t+4 < cols) {
+
+                        if ((*ships).board2[s][t] == '_' &&
+                            (*ships).board2[s][t+1] == '_' &&
+                            (*ships).board2[s][t+2] == '_' &&
+                            (*ships).board2[s][t+3] == '_' &&
+                            (*ships).board2[s][t+4] == '_') {
+
+                            for (int i = 0; i < 5; i++) {
+                                (*ships).board2[s][t+i] = 'T';
+                            }
+                            count++;
+                            printBoard2(ships);
+                            }
+                        else {
+                            cout << "ship is already at this position" << endl;
+                        }
+                    }
+                    else {
+                        cout << "Invalid position!" << endl;
+                    }
+
+                }
+                if (position==1){
+                    if (s >= 0 && s+4 < rows && t >= 0 && t < cols) {
+
+                        if ((*ships).board2[s][t] == '_' &&
+                            (*ships).board2[s+1][t] == '_' &&
+                            (*ships).board2[s+2][t] == '_' &&
+                            (*ships).board2[s+3][t] == '_' &&
+                            (*ships).board2[s+4][t] == '_' ) {
+
+                            for (int i = 0; i < 5; i++) {
+                                (*ships).board2[s+i][t] = 'T';
+                            }
+                            count++;
+                            printBoard2(ships);
+                            }
+                        else {
+                            cout << "ship is already placed at this position" << endl;
+                        }
+                    }
+                    else {
+                        cout << "Invalid position!" << endl;
+                    }
+
+
+
+                }
+                break;
             }
         }
     }
@@ -542,7 +667,7 @@ bool attackShip1(Battleship2 *ships) {
         cout << "Invalid Position" << endl;
         return false;
     }
-    if ((*ships).board2[row][col]=='P' || (*ships).board2[row][col]=='Q' || (*ships).board2[row][col]=='R' || (*ships).board2[row][col]=='S') {
+    if ((*ships).board2[row][col]=='P' || (*ships).board2[row][col]=='Q' || (*ships).board2[row][col]=='R' || (*ships).board2[row][col]=='S' || (*ships).board2[row][col]=='T') {
         cout<<"HIT!"<<endl;
         (*ships).board2[row][col]='X';
     }
@@ -557,7 +682,7 @@ bool attackShip1(Battleship2 *ships) {
     bool win=true;
     for (int i=0;i<rows;i++) {
         for (int j=0;j<cols;j++) {
-            if ((*ships).board2[i][j]!='P' && (*ships).board2[i][j]!='Q' && (*ships).board2[i][j]!='R' && (*ships).board2[i][j]!='S') {
+            if ((*ships).board2[i][j]!='P' && (*ships).board2[i][j]!='Q' && (*ships).board2[i][j]!='R' && (*ships).board2[i][j]!='S' && (*ships).board2[i][j]!='T' ) {
 
             }
             else
@@ -584,7 +709,7 @@ bool attackShip2(Battleship1 *ship) {
         cout << "Invalid Position" << endl;
         return false;
     }
-    if ((*ship).board1[row][col]=='P' || (*ship).board1[row][col]=='Q' || (*ship).board1[row][col]=='R' || (*ship).board1[row][col]=='S') {
+    if ((*ship).board1[row][col]=='P' || (*ship).board1[row][col]=='Q' || (*ship).board1[row][col]=='R' || (*ship).board1[row][col]=='S' || (*ship).board1[row][col]=='T') {
         cout<<"HIT!"<<endl;
         (*ship).board1[row][col]='X';
     }
@@ -599,7 +724,7 @@ bool attackShip2(Battleship1 *ship) {
     bool win=true;
     for (int i=0;i<rows;i++) {
         for (int j=0;j<cols;j++) {
-            if ((*ship).board1[i][j]!='P' && (*ship).board1[i][j]!='Q' && (*ship).board1[i][j]!='R' && (*ship).board1[i][j]!='S') {
+            if ((*ship).board1[i][j]!='P' && (*ship).board1[i][j]!='Q' && (*ship).board1[i][j]!='R' && (*ship).board1[i][j]!='S'  && (*ship).board1[i][j]!='T') {
 
             }
             else
