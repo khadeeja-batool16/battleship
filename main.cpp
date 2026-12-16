@@ -25,7 +25,7 @@ void showMenu() {
     cout<<" 4. PLACE SHIPS ON COMPUTER's BOARD "<<endl;
     cout<<" 5. PLAYER 1 AND COMPUTER ATTACKS TURN BY TURN"<<endl;
     cout<<" 6. SAVING THE GAME AND LOADING IT IN BINARY FILES"<<endl;
-    cout<<" 0.EXIT THE GAME"<<endl;
+    cout<<" 0. EXIT THE GAME"<<endl;
 }
 
 void newGame(Battleship1 *ship) {
