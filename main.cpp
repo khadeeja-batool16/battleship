@@ -1,7 +1,9 @@
 #include <iostream>
 #include <iomanip>
+#include<fstream>
 #include<ctime>
 #include<cstdlib>
+
 using namespace std;
 const int rows=10;
 const int cols=10;
@@ -23,6 +25,7 @@ void showMenu() {
     cout<<" 4. PLACE SHIPS ON COMPUTER's BOARD "<<endl;
     cout<<" 5. PLAYER 1 IS ATTACKING ON COMPUTER"<<endl;
     cout<<" 6. COMPUTER IS ATTACKING ON PLAYER 1"<<endl;
+    cout<<" 7. saving the game and then loading it in binary files"<<endl;
 }
 
 void newGame(Battleship1 *ship) {
@@ -600,6 +603,26 @@ void attackShip2(Battleship1 *ship) {
     else
         cout<<"SHIPS ARE STILL LEFT ON PLAYER 1'S BOARD"<<endl;
 }
+void saveGame1(Battleship1 *ship) {
+    ofstream file("battleship.dat",ios::binary);
+    file.write(reinterpret_cast<char*>((&ship)), sizeof(Battleship1));
+    file.close();
+}
+void saveGame2(Battleship2 *ships) {
+    ofstream file("battleship.dat",ios::binary);
+    file.write(reinterpret_cast<char*>((&ships)), sizeof(Battleship2));
+    file.close();
+}
+void loadGame1(Battleship1 *ship) {
+    ifstream file("battleship.dat",ios::binary);
+    file.read(reinterpret_cast<char*>((&ship)), sizeof(Battleship1));
+    file.close();
+}
+void loadGame2(Battleship2 *ships) {
+    ifstream file("battleship.dat",ios::binary);
+    file.read(reinterpret_cast<char*>((&ships)), sizeof(Battleship2));
+    file.close();
+}
     int main(){
         Battleship1 ship;
         Battleship2 ships;
@@ -633,7 +656,11 @@ void attackShip2(Battleship1 *ship) {
 
                 case 6:
                     attackShip2(&ship);
-
+                case 7:
+                    saveGame1(&ship);
+                    saveGame2(&ships);
+                    loadGame1(&ship);
+                    loadGame2(&ships);
                 case 0:
                     break;
 
