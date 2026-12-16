@@ -608,26 +608,19 @@ bool attackShip2(Battleship1 *ship) {
         return false;
 
 }
-void saveGame1(Battleship1 *ship) {
+void saveGame(Battleship1 *ship,Battleship2 *ships) {
     ofstream file("battleship.dat",ios::binary);
     file.write(reinterpret_cast<char*>((&ship)), sizeof(Battleship1));
-    file.close();
-}
-void saveGame2(Battleship2 *ships) {
-    ofstream file("battleship.dat",ios::binary);
     file.write(reinterpret_cast<char*>((&ships)), sizeof(Battleship2));
     file.close();
 }
-void loadGame1(Battleship1 *ship) {
+void loadGame(Battleship1 *ship,Battleship2 *ships) {
     ifstream file("battleship.dat",ios::binary);
     file.read(reinterpret_cast<char*>((&ship)), sizeof(Battleship1));
-    file.close();
-}
-void loadGame2(Battleship2 *ships) {
-    ifstream file("battleship.dat",ios::binary);
     file.read(reinterpret_cast<char*>((&ships)), sizeof(Battleship2));
     file.close();
 }
+
     int main(){
         Battleship1 ship;
         Battleship2 ships;
@@ -667,10 +660,9 @@ void loadGame2(Battleship2 *ships) {
                     }
                     break;
                 case 6:
-                    saveGame1(&ship);
-                    saveGame2(&ships);
-                    loadGame1(&ship);
-                    loadGame2(&ships);
+                    saveGame(&ship,&ships);
+                    loadGame(&ship,&ships);
+
                 case 0:
                     break;
 
