@@ -391,7 +391,7 @@ void addShips2(Battleship2 *ships) {
         shipSize();
 
         cout << "select ship size: ";
-        choice= rand() % 4 +1;
+        choice= rand() % 5 +1;
         switch (choice) {
             case 1: {
                 int x,y;
@@ -758,7 +758,7 @@ void loadGame(Battleship1 *ship,Battleship2 *ships) {
         Battleship1 ship;
         Battleship2 ships;
         newGame(&ship);
-     bool gameOver=false;
+        bool gameOver=false;
 
         int choice=-1;
 
